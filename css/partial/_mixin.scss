@@ -1,0 +1,196 @@
+/****************************************************************
+  *** mixin - 使い回し可能なスタイルを定義
+  ****************************************************************/
+@use "variables" as var; // 変数varとして呼び出し（名前空間）
+
+/*** Media Query ***/
+$breakpoint: (
+    ssp: 'screen and (max-width: 370px)',
+    lsp: 'screen and (max-width: 420px)',
+    sp: 'screen and (max-width: 526px)',
+    lp: 'screen and (max-width: 576px)',
+    tb: 'screen and (max-width: 768px)',
+    mb: 'screen and (max-width: 992px)',
+    pc: 'screen and (max-width: 1080px)',
+    mpc: 'screen and (max-width: 1200px)',
+    lpc: 'screen and (max-width: 1600px)',
+    
+
+    sbm: 'screen and (min-width: 0px)',
+    tpm: 'screen and (min-width: 390px)',
+    lpm: 'screen and (max-width: 576px)',
+    mpm: 'screen and (min-width: 768px)',
+    pcm: 'screen and (min-width: 992px)',
+    wpcm: 'screen and (max-width: 1400px)'
+);
+
+@mixin mq($bp) {
+    @media #{map-get($breakpoint, $bp)} {
+        @content;
+    }
+}
+
+
+/*** Contents ***/
+// Flex
+@mixin baseFlex($jc: space-between, $ai: center) {
+    display: flex;
+    justify-content: $jc;
+    align-items: $ai;
+}
+
+// Position
+@mixin basePos($pos, $t: unset, $r: unset, $b: unset, $l: unset) {
+    position: $pos;
+    top: $t;
+    right: $r;
+    bottom: $b;
+    left: $l;
+}
+
+
+// Button
+@mixin baseBtn {
+    display: inline-block;
+    position: relative;
+    z-index: 1;
+    border-radius: 5px;
+    background-color: var.$black;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: #fff;
+
+    &::before {
+        @include basePos(absolute, $t: 0, $l: 0);
+        content: '';
+        z-index: -1;
+        width: 100%;
+        height: 100%;
+        border-radius: 5px;
+        background: var.$red;
+        transition: 0.4s;
+        transform-origin: left top;
+        transform: scale(0, 1);
+    }
+
+    &:hover::before {
+        transform: scale(1, 1);
+    }
+
+    &::after {
+        @include basePos(absolute, $t: 50%, $r: 15px);
+        display: block;
+        content: "";
+        width: 13px;
+        height: 6px;
+        background: url("../images/icon-arrow-right.svg") no-repeat center;
+        transform: translateY(-50%);
+
+        @include mq(sp) {
+            position: unset;
+            display: inline-block;
+            margin-left: 7px;
+            vertical-align: middle;
+        }
+    }
+
+
+    @include mq(sp) {
+        display: block;
+        width: 100%;
+        padding: 12px 0 13px;
+        font-size: 3.94vw;
+        text-align: center;
+    }
+}
+
+// .inner
+@mixin baseInner {
+    width: 96%;
+    max-width: 1026px;
+    margin: 0 auto;
+
+    @include mq(sp) {
+        max-width: unset;
+        width: 100%;
+        
+    }
+}
+
+@mixin baseSub_Inner {
+    width: 92%;
+    max-width: 1200px;
+    // padding: 0 5% ;
+    margin: 0 auto;
+
+    @include mq(pc) {
+        width: 100%;
+    }
+
+    @include mq(mb) {
+        width: 100%;
+    }
+
+    
+}
+
+@mixin baseSmall_Inner {
+    width: 92%;
+    max-width: 1026px;
+    
+    margin: 0 auto;
+
+    @include mq(sp) {
+        width: 96%;
+    }
+}
+
+// quote
+@mixin quote {
+    content: "";
+    width: 70px;
+    height: 73px;
+    background: url("../images/img-quote.svg") no-repeat center;
+    background-size: cover;
+
+    @include mq(sp) {
+        width: 35px;
+        height: 38px;
+        background-image: url("../images/img-quote-sp.svg");
+    }
+}
+
+// faq
+@mixin faqIcon {
+    position: relative;
+    padding-left: 63px;
+
+    @include mq(sp) {
+        padding-left: 40px;
+    }
+
+    &::before {
+        box-sizing: border-box;
+        @include basePos(absolute, $t: -9px, $l: 0);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 46px;
+        height: 46px;
+        padding-left: 3px;
+        border-radius: 50%;
+        font-family: 'Roboto', sans-serif;
+        font-size: 24px;
+        font-weight: 700;
+        font-style: italic;
+
+
+        @include mq(sp) {
+            top: 0;
+            width: 28px;
+            height: 28px;
+            padding-left: 2px;
+            font-size: 16px;
+        }
+    }
+}

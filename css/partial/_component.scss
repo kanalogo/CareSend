@@ -1,0 +1,930 @@
+/****************************************************************
+  *** base - Webサイト全体のベース・リセットしたスタイルの調整
+  ****************************************************************/
+@use "variables" as var; // 変数varとして呼び出し（名前空間）
+@use "mixin" as mixin; // 変数mixinとして呼び出し（名前空間）
+
+
+/****************************************************************
+ *** Header
+ ****************************************************************/
+
+
+header {
+    padding-top: 1rem;
+
+    
+    @include mixin.mq(sp) {
+        background-color: var.$white;
+    }
+
+    .wrapper {
+        @include mixin.baseFlex(space-between, flex-start);
+        height: 176px;
+        margin-bottom: 80px;
+
+        @include mixin.mq(sp) {
+            margin-bottom: 0;
+            height: 60px;
+           
+        }
+       
+        
+    }
+
+    h1 {
+        width: 236px;
+        height: auto;
+        img {
+            background-size: contain;
+        }
+    }
+
+
+    nav {
+        margin-top:auto;
+        .headerNav {
+            @include mixin.baseFlex(space-between, flex-start);
+            gap:64px;
+
+            
+    @include mixin.mq(sp) {
+       display: none;
+    }
+            
+            
+            li {
+                writing-mode: vertical-lr;
+                font-size: 1.4rem;
+                font-weight: 900;
+            }
+        }
+
+        .current {
+            color: var.$red;
+            position: relative;
+
+            &::before {
+                content: '';
+                width: 1px;
+                height: 60px;
+                background-color: var.$red;
+                position: absolute;
+                top:-200%;
+                left: 50%;
+
+            }
+        }
+    }
+
+    .header_btn {
+        @include mixin.basePos(absolute);
+        top: 0;
+        right: 0;
+        writing-mode: vertical-lr;
+        
+    @include mixin.mq(sp) {
+        display: none;
+    }
+
+        a {
+        padding: 18px 10px;
+        background-color: var.$red;
+        color: var.$white;
+        }
+        
+    }
+
+    .header_image {
+        width: 100vw;
+        height: 320px;
+
+        @include mixin.mq(sp) {
+            display: none;
+        }
+       
+
+    }
+
+    .header_image_sub {
+        width: 100vw;
+        height: 220px;
+       
+
+     
+    }
+       
+
+    }
+
+    .icon {
+        position: relative;
+
+        &::before {
+            content: '';
+            width: 1em;
+            height: 1em;
+            background: url(/images/icon-link-bk.svg) no-repeat;
+            background-size: contain;
+            position: absolute;
+            bottom: -20px;
+            transform: translateX(-50%);
+            left: 50%;
+        }
+    }
+
+    .circle_btn {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background-color: var.$red;
+        @include mixin.baseFlex(center, center);
+        flex-direction: column;
+        position: absolute;
+        top: 1%;
+        right: 5%;
+        cursor: pointer;
+        transition: 0.4s ease all;
+        z-index: $z-btn;
+       visibility: hidden;
+
+        @include mixin.mq(sp) {
+            visibility: visible;
+           }
+
+        
+
+         span {
+            transition: 0.4s ease all;
+            border-top: 2px solid var.$white;
+            width: 30px;
+
+
+            &:first-child {
+                transform: translateY(-5px);
+            }
+
+            &:last-child {
+                transform: translateY(5px);
+            }
+         }
+    }
+
+    .circle_btn.is_active {
+        
+        
+
+        span {
+            width: 26px;
+            &:first-child {
+                transform: rotate(45deg);
+                
+            }
+
+            &:last-child {
+                transform:  rotate(-45deg);
+            }
+         }
+        }
+
+        .bg_gray {
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(0,0,0, .6);
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: $z-bg;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s all;
+        }
+
+        .bg_gray.is_active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .float_navMenu {
+            width: 70vw;
+            height: 100vh;
+            background-color: var.$white;
+            position: absolute;
+            top: 0;
+           
+            right: 0;
+            bottom: 0;
+            z-index: $z-float;
+            transform: translateX(90vw);
+            opacity: 0;
+            transition: .5s all ease;
+
+            @include mixin.baseFlex(center, center);
+            flex-direction: column;
+
+        }
+
+        ul li {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 2em;
+            letter-spacing: 0.2em;
+        }
+
+        .float_navMenu.is_active {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    
+
+
+
+
+
+/****************************************************************
+ *** footer
+ ****************************************************************/
+
+
+ 
+footer {
+   border-top: 1px solid var.$red;
+   @include mixin.mq(sp) {
+    margin-top: 80px;
+ }
+
+    .footer_block {
+        @include mixin.baseFlex(space-between, flex-start);
+        margin: 80px auto;
+
+        @include mixin.mq(sp) {
+           flex-direction: column-reverse;
+        }
+
+        &_l {
+
+            p {
+                margin-top: 32.5px;
+                font-size: 1.4rem;
+            }
+
+            p + p {
+                margin-top: 0;
+            }
+        }
+
+        &_r {
+            @include mixin.baseFlex(space-between, flex-start);
+            min-width: 318px;
+
+            @include mixin.mq(sp) {
+                flex-direction: column;
+             }
+
+
+            .foot_nav {
+                @include mixin.baseFlex(space-between, flex-start);
+                gap:24px;
+
+                @include mixin.mq(sp) {
+                    flex-direction: column;
+                    margin-bottom: 36px;
+                    gap: 0;
+                 }
+
+                li {
+                    writing-mode: vertical-lr;
+                    font-size: 1.4rem;
+
+                    @include mixin.mq(sp) {
+                        writing-mode: unset;
+                       
+                            
+                            
+                         }
+                }
+            }
+        }
+        
+    }
+
+    h1 {
+        width: 236px;
+        height: auto;
+        img {
+            background-size: contain;
+        }
+    }
+
+    .copyright {
+        text-align: center;
+        font-size: 1.2rem;
+        margin-bottom: 2em;
+    }
+}
+
+/****************************************************************
+ *** cardBlock
+ ****************************************************************/
+
+
+
+ .news_block {
+    width: 640px;
+    padding: 40px 0 134px 40px ;
+    background-color: var.$white;
+    display:inline-block ;
+    position: relative;
+    @include mixin.basePos(absolute, unset, 0 ,-60%, unset);
+
+
+    @include mixin.mq(sp) {
+        width: 100%;
+      
+       
+    }
+
+    .wr-vl {
+        @include mixin.mq(sp) {
+            writing-mode: unset;
+           
+        }
+    }
+
+    
+
+    .news_list {
+        margin-top: 30px;
+
+       
+
+        &_item {
+            font-size: 1.4rem;
+            white-space: nowrap;
+            margin-bottom: 1em;
+
+            span {
+                margin-left: 1em;
+                background-color: var.$black;
+                color: var.$white;
+                padding: 4px;
+                font-size: 1.1rem;
+
+
+            }
+
+            p {
+                display: inline-block;
+                padding-left: 2em;
+
+               
+                    @include mixin.mq(sp) {
+                        display: block;
+                        margin-top: 1em;
+                        padding-left: 0;
+                        margin-bottom: 34px;
+                       
+                    }
+               
+
+                &:hover {
+                    text-decoration: underline;
+                    cursor: pointer;
+                }
+            }
+            
+        }
+    }
+
+    .pos_r { @include mixin.mq(sp) {
+        @include mixin.basePos(absolute, unset,0, 0, unset);
+       
+    }
+}
+
+
+
+ }
+
+
+
+
+
+ /****************************************************************
+ *** button
+ ****************************************************************/
+
+
+ .global-btn {
+    @include mixin.basePos(absolute, unset, 0, 0, unset);
+
+    
+
+    
+
+
+    a {
+        display: block;
+    padding: 23px 0;
+    width: 228px;
+    background-color: var.$red;
+    color: var.$white;
+    font-size: 1.4rem;
+    padding-left: 38px;
+    position: relative;
+
+    
+    &::before {
+        content: '';
+        width: 80px;
+        height: 1px;
+        background-color: var.$white;
+        position: absolute;
+        top: 50%;
+        right: 0;
+       }
+
+
+    
+    }
+    
+
+
+ }
+
+ .text_l {
+    bottom: 0;
+    right: 0;
+ }
+
+ .icon_l {
+
+    a {
+
+    &::before {
+       background-color: transparent;
+    }
+
+}
+   
+
+    &::after {
+        content: '';
+        width: 1em;
+        height: 1em;
+        background: url(/images/icon-link-wt.svg) no-repeat;
+        background-size: contain;
+        position: absolute;
+        right: 20px;
+        transform: translateY(-50%);
+        top: 50%;
+    }
+}
+
+
+
+ /****************************************************************
+ *** 見出し
+ ****************************************************************/
+
+
+ .sec_ttl {
+    font-size:3.6rem;
+    letter-spacing: 0.1em;
+    font-weight: 900;
+    line-height: 1.6;
+
+    @include mixin.mq(sp) {
+        font-size: 2.4rem;
+           
+    }
+    
+
+    span {
+        font-size: 2rem;
+        letter-spacing: 0.1em;
+        display: block;
+        line-height: 1;
+        position: relative;
+        @include mixin.mq(sp) {
+            font-size: 1.4rem;
+               
+        }
+
+        &::before {
+            content: '';
+            width: 1px;
+            height: 60px;
+            background-color: var.$red;
+            position: absolute;
+            top:-400%;
+            left: 60px;
+
+            @include mixin.mq(sp) {
+                top: -350%;
+                height: 30px;
+                   
+            }
+            
+
+        }
+    }
+
+ 
+      
+
+   
+ }
+
+ .subBl_ttl {
+    font-size: 2.4rem;
+    line-height: 1;
+    font-weight: 700;
+    padding-left: 0.8em;
+    position: relative;
+
+    
+    @include mixin.mq(sp) {
+        font-size: 1.8rem;
+       
+    }
+
+    &::before {
+        content: '';
+        width: 8px;
+        height: 120%;
+        background-color: var.$red;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        left: 0;
+    }
+ }
+
+
+ .bl_ttl {
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.8;
+    padding: 0.6em 0;
+    border-top: 1px solid var.$red;
+    border-bottom: 1px solid var.$red;
+
+    @include mixin.mq(sp) {
+        font-size: 1.8rem;
+       
+    }
+
+    
+ }
+
+ .wr-vl {
+    writing-mode: vertical-rl;
+ }
+
+ .pos_tr {
+    @include mixin.basePos(absolute, 0, 0, unset, unset);
+
+    @include mixin.mq(sp) {
+        @include mixin.basePos(absolute, 0, unset, unset, 0);
+       
+    }
+   
+
+    
+ }
+
+ .pos_rb {
+    @include mixin.basePos(absolute, unset, -20%, 0, unset);
+ }
+
+ .text_long {
+    width: 68% !important;
+ }
+
+ .bg_w {
+  
+        padding: 24px;
+        background-color: var.$white;
+    
+
+ }
+
+ .tag {
+    font-size: 1.2rem;
+    padding: 4px;
+    background-color: var.$line;
+    display: inline-block;
+ }
+
+ .date {
+    font-size: 1.2rem;
+    
+ }
+
+
+ /****************************************************************
+ *** サイドバー
+ ****************************************************************/
+
+
+
+
+
+aside {
+    flex: 0 0 300px;
+    position: sticky;
+    top: 3em;
+
+
+    .lists {
+        margin-top: 55px;
+        margin-bottom: 55px;
+      
+        li {
+            list-style: none;
+        }
+       
+
+        .article_flex a {
+        @include mixin.baseFlex;
+        gap:1em;
+        padding: 24px 0;
+        border-top: 1px solid var.$line;
+        border-bottom: 1px solid var.$line;
+        font-size: 1.4rem;
+        text-decoration: none;
+        list-style: none;
+
+        img {
+            width: 100px;
+            height: auto;
+        }
+
+        
+        }
+        
+    }
+
+    .category {
+        margin-bottom: 40px;
+
+      
+    }
+    .tag_list {
+        margin-top: 31px;
+        width: 80%;
+
+        li {
+            margin-bottom: 0.5em;
+        }
+    }
+
+    .tagBlock {
+        margin-bottom: 40px;
+    }
+
+
+    form {
+
+        input  {
+            border: none;
+            border-bottom: 1px solid var.$line;
+            padding-bottom: 1em;
+            width: 100%;
+            position: relative;
+            padding: 1em;
+
+           
+
+            &::before {
+                content: '';
+                width: 20px;
+                height: 20px;
+                // background: url(/images/search.svg) no-repeat;
+                background-color: aqua;
+                // background-size: contain;
+                position: absolute;
+                top: 0;
+                left: 0;
+
+            }
+            ::placeholder {
+                opacity: 0.5;
+            }
+        }
+
+        span {
+            position: relative;
+
+            &::before {
+                content: '';
+                width: 20px;
+                height: 20px;
+                background: url(/images/search.svg) no-repeat;
+                // background-color: aqua;
+                background-size: contain;
+                position: absolute;
+                top: 0;
+                left: 0;
+                cursor: pointer;
+                
+            }
+        }
+    }
+}
+
+
+
+
+ /****************************************************************
+ *** フォーム
+ ****************************************************************/
+
+
+
+
+form {
+    margin-top: 50px;
+    margin-bottom: 124px;
+
+    .form_name {
+        font-size: 1.5rem;
+        font-weight: 700;
+    }
+
+    .col_form {
+
+        p {
+            font-weight: 700;
+            margin-top: 42px;
+            margin-bottom: 0.4em;
+        }
+
+        input {
+            border: none;
+            border-bottom: 1px solid var.$line;
+            padding-left: 1em;
+            width: 100%;
+            
+        }
+
+        textarea {
+            width: 100%;
+            height: 226px;
+            padding: .5em;
+            
+        }
+
+        ::placeholder {
+            opacity: 0.5;
+        }
+
+       
+    }
+    .form_copy {
+        text-align: center;
+        margin-top: 40px;
+
+        span {
+            text-decoration: underline;
+            cursor: pointer;
+        }
+    }
+
+    .check {
+        margin-bottom: 40px;
+        label {
+            display: block;
+            margin-top: 1em;
+
+            input {
+                vertical-align: bottom;
+               
+            }
+
+            span {
+                padding-left: 0.5em;
+            }
+            
+        }
+    }
+
+    button {
+        display: block;
+        margin-top: 49px;
+       margin: 49px auto 0;
+        span {
+            padding: 2em 168px;
+            text-align: center;
+            color: var.$white;
+            background-color: var.$red;
+            font-weight: 700;
+
+            @include mixin.mq(sp) {
+                padding: 2em 4em;
+            }
+        }
+    }
+}
+
+.sub_wrapper {
+    border: none;
+    margin-bottom: 120px;
+}
+
+
+
+ /****************************************************************
+ *** スライダー
+ ****************************************************************/
+
+
+
+
+
+.slider {/*横幅94%で左右に余白を持たせて中央寄せ*/
+    width:100%;
+     margin:0 auto;
+     position: relative;
+ }
+ 
+ .slider img {
+     width:100%;/*スライダー内の画像を横幅100%に*/
+     height:100%;
+ }
+ 
+ /*slickのJSで書かれるタグ内、スライド左右の余白調整*/
+ 
+ .slider .slick-slide {
+     margin:0 10px;
+
+     @include mixin.mq(sp) {
+       margin: 0;
+       
+    }
+ }
+
+ .slick-prev {
+    width: 50px;
+    height: 50px;
+    background-color: rgba(0,0,0, .5);
+    position: absolute;
+    top: 50%;
+    left: 0px;
+    transform: translateY(-50%);
+    z-index: $z-float;
+    cursor: pointer;
+   
+
+
+    &::before {
+        content: '';
+        width: 20px;
+        height: 20px;
+        border-top: 2px solid var.$white;
+        border-right: 2px solid var.$white;
+        position: absolute;
+        top: 30%;
+        left: 60%;
+        
+        transform:  translateX(-50%) rotate(-135deg);
+    }
+
+ }
+
+ .slick-next {
+    width: 50px;
+    height: 50px;
+    background-color: rgba(0,0,0, .5);
+    position: absolute;
+    top: 50%;
+    right: 0px;
+    transform: translateY(-50%);
+    z-index: $z-float;
+    cursor: pointer;
+   
+
+
+    &::before {
+        content: '';
+        width: 20px;
+        height: 20px;
+        border-top: 2px solid var.$white;
+        border-right: 2px solid var.$white;
+        position: absolute;
+        top: 30%;
+        left: 40%;
+        
+        transform:  translateX(-50%) rotate(45deg);
+    }
+
+ }
+
+
+
+
+
+ 

@@ -1,0 +1,832 @@
+/****************************************************************
+  *** main - ページのスタイルを記述
+  ****************************************************************/
+@use "variables" as var; // 変数varとして呼び出し（名前空間）
+@use "mixin" as mixin; // 変数mixinとして呼び出し（名前空間）
+
+
+/********************
+ * - Common
+ * - Header
+ * - Footer
+ * - Content
+ ********************/
+
+
+/****************************************************************
+ *** Common
+ ****************************************************************/
+
+.pc-only {
+    display: block;
+
+    @include mixin.mq(sp) {
+        display: none;
+    }
+}
+
+.sp-only {
+    display: none;
+
+    @include mixin.mq(sp) {
+        display: block;
+    }
+}
+
+.clearfix {
+    display: block;
+    content: "";
+    clear: both;
+}
+
+.b {
+    font-weight: 700;
+}
+
+.circle {
+    border-radius: 50%;
+}
+
+.btn {
+    @include mixin.baseBtn;
+
+    padding: {
+        top: 9px;
+        right: 40px;
+        bottom: 10px;
+        left: 20px;
+    }
+}
+
+// 青ライン
+.line-blue {
+    position: relative;
+
+    &::after {
+        @include mixin.basePos(absolute, $b: -3px, $l: 0);
+        content: "";
+        // width: 100%;
+        width: 0;
+        height: 10px;
+        background-color: var.$blue;
+        transition: 1s;
+
+        @include mixin.mq(sp) {
+            height: 6px;
+        }
+    }
+
+    &.active::after {
+        width: 100%;
+    }
+}
+
+// 黄色背景
+.bg-yellow {
+    background: linear-gradient(transparent 60%, var.$yellow 60%) no-repeat bottom left;
+    background-size: 0;
+    transition: 1s;
+
+    &.active {
+        background-size: 100%;
+    }
+}
+
+
+/****************************************************************
+ *** Header
+ ****************************************************************/
+
+#header {
+    @include mixin.basePos(fixed, $t: 0);
+    z-index: $z-header;
+    width: 100%;
+
+    // .inner {
+    //     @include mixin.baseFlex;
+    //     padding: 23px 40px;
+
+    //     @include mixin.mq(tb) {
+    //         align-items: flex-start;
+    //     }
+
+    //     @include mixin.mq(sp) {
+    //         padding: 20px 10px;
+    //     }
+    // }
+}
+
+#title {
+    z-index: $z-top;
+    width: 238px;
+
+    @include mixin.mq(sp) {
+        width: 141px;
+    }
+}
+
+
+.global-nav {
+    transition: 0.5s;
+
+    @include mixin.mq(sp) {
+        display: none;
+
+        @include mixin.basePos(absolute, $t: 0, $l: 0);
+        width: 100%;
+        height: 100vh;
+        background: var.$black;
+    }
+
+    #navBtn.open+& {
+        @include mixin.mq(sp) {
+            display: block;
+        }
+    }
+}
+
+/* ボタン */
+#navBtn {
+    display: none;
+    @include mixin.basePos(absolute, $t: 10px, $r: 10px);
+    z-index: $z-top;
+    width: 48px;
+    height: 48px;
+    border-radius: 5px;
+    background-color: var.$black;
+    cursor: pointer;
+
+    @include mixin.mq(sp) {
+        display: block;
+    }
+
+    span {
+        @include mixin.basePos(absolute, $l: calc(50% - 10px));
+        display: inline-block;
+        width: 20px;
+        height: 1px;
+        background: #fff;
+        transition: all 0.3s;
+
+        &:nth-of-type(1) {
+            top: calc(50% - 6px);
+        }
+
+        &:nth-of-type(2) {
+            top: 50%;
+        }
+
+        &:nth-of-type(3) {
+            top: calc(50% + 6px);
+        }
+    }
+
+    &.open {
+        background-color: var.$gray;
+
+        span {
+            &:nth-of-type(1) {
+                top: 50%;
+                transform: rotate(-45deg);
+            }
+
+            &:nth-of-type(2) {
+                opacity: 0;
+            }
+
+            &:nth-of-type(3) {
+                top: 50%;
+                transform: rotate(45deg);
+            }
+        }
+    }
+}
+
+
+.menu-list {
+    @include mixin.baseFlex($jc: flex-end);
+    flex-wrap: wrap;
+
+    @include mixin.mq(sp) {
+        @include mixin.basePos(absolute, $t: 50%, $l: 50%);
+        display: block;
+        width: 81%;
+        transform: translate(-50%, -50%);
+    }
+}
+
+.menu-list-item {
+    margin-left: 30px;
+    font-size: 15px;
+
+    &:last-of-type {
+        @include mixin.mq(tb) {
+            width: 100%;
+            text-align: right;
+        }
+    }
+
+    @include mixin.mq(sp) {
+        margin-left: 0;
+        padding-bottom: 40px;
+        text-align: center;
+        font-size: 18px;
+        color: var.$white;
+    }
+
+    a:not(.btn) {
+        transition: 0.2s;
+
+        &:hover {
+            color: var.$red;
+        }
+    }
+
+    .btn {
+        @include mixin.mq(tb) {
+            margin-top: 10px;
+        }
+
+        @include mixin.mq(sp) {
+            background-color: var.$white;
+            color: var.$black;
+
+            &::after {
+                filter: invert(1);
+            }
+        }
+    }
+}
+
+
+/****************************************************************
+ *** Footer
+ ****************************************************************/
+
+#footer {
+    padding: 21px 0 22px;
+    background-color: #000;
+    color: var.$beige;
+
+    @include mixin.mq(sp) {
+        padding: 20px 0;
+    }
+
+    * {
+        font-size: 12px;
+
+        @include mixin.mq(sp) {
+            font-size: 11px;
+        }
+    }
+
+    .inner {
+        @include mixin.baseInner;
+        @include mixin.baseFlex;
+    }
+
+    .logo {
+        width: 190px;
+
+        @include mixin.mq(sp) {
+            width: 132px;
+        }
+    }
+}
+
+.btn-top {
+    @extend .circle;
+    @include mixin.basePos(fixed, $r: 5.55%, $b: 30px);
+    width: 95px;
+    height: 95px;
+    padding: 22px 25px 19px;
+    background-color: var.$blue;
+    color: var.$white;
+    cursor: pointer;
+    transition: 0.2s;
+
+    &:hover {
+        background-color: var.$black;
+    }
+
+    p {
+        margin-top: 2px;
+        font-family: 'Roboto', sans-serif;
+        font-weight: 700;
+        font-style: italic;
+        line-height: 1.33;
+    }
+
+    @include mixin.mq(sp) {
+        width: 60px;
+        height: 60px;
+        padding: 10px 13px;
+
+        p {
+            line-height: 1.1;
+        }
+    }
+}
+
+
+/****************************************************************
+ *** Content
+ ****************************************************************/
+
+#content {
+    .inner {
+        @include mixin.baseInner;
+    }
+}
+
+.section-ttl {
+    text-align: center;
+    font-size: 50px;
+    letter-spacing: 0.1em;
+
+    @include mixin.mq(sp) {
+        font-size: 33px;
+        line-height: 1.36;
+    }
+}
+
+.cta {
+    padding: 19px 0 17px;
+    background-color: var.$red;
+
+    @include mixin.mq(sp) {
+        padding: 30px 0;
+    }
+
+    .inner {
+        @include mixin.baseFlex;
+
+        @include mixin.mq(sp) {
+            display: block;
+
+            * {
+                width: 90.4%; // 303/335
+
+                margin: {
+                    left: auto;
+                    right: auto;
+                }
+            }
+        }
+    }
+}
+
+.cta-price {
+    width: 51%; // 500/980
+
+    @include mixin.mq(sp) {
+        margin-bottom: 20px;
+    }
+}
+
+.cta-btn {
+    width: 47%; // 460/980
+
+    .btn {
+        display: block;
+        width: 100%;
+        border-radius: 10px;
+        text-align: center;
+        box-shadow: 0px 0px 12px var.$btnShadowColor;
+
+        @media screen and (min-width: 769px) {
+            padding: {
+                top: 18px;
+                bottom: 21px;
+            }
+        }
+    }
+}
+
+
+/* #mv */
+#mv {
+    position: relative;
+    z-index: $z-high;
+    height: 54.5vw; // 785/1440
+    background: url("../images/mv_bg.png") no-repeat center;
+    background-size: cover;
+
+    @include mixin.mq(sp) {
+        height: 102vw; // 383/375
+        background-image: url("../images/mv_bg-sp.png");
+    }
+}
+
+.mv-balloon {
+    display: block;
+    width: 51%; // 500/980
+    padding-top: 18.4%; // 145/785
+
+    @include mixin.mq(sp) {
+        width: 46%; // 154/335
+        padding-top: 22%;
+    }
+}
+
+.mv-price {
+    display: block;
+    width: 60%; // 600/980
+    margin: 5% 0 3%;
+
+    @include mixin.mq(sp) {
+        width: 83%; // 278/335
+        margin-bottom: 6%;
+    }
+}
+
+.mv-catch {
+    h2 {
+        width: 92.5%;
+
+        @include mixin.mq(sp) {
+            width: 76.4%; // 259/335
+        }
+    }
+
+    p {
+        margin-top: 0.6em;
+        font-size: 24px;
+        font-weight: 900;
+        letter-spacing: 0.17em;
+
+        @include mixin.mq(sp) {
+            font-size: 4vw;
+        }
+    }
+}
+
+
+/* #lead */
+#lead {
+    margin-top: -20.5%;
+    background: url("../images/lead_bg.jpg") no-repeat center;
+    background-size: cover;
+
+    @include mixin.mq(sp) {
+        margin-top: -22%;
+    }
+
+    .inner {
+        padding: calc(125px + 20.5%) 0 125px;
+
+        @include mixin.mq(sp) {
+            width: 94.6%; // 355/375
+            margin-right: 0;
+            padding: calc(80px + 33%) 0 80px;
+        }
+    }
+
+    .section-cont {
+        position: relative;
+    }
+}
+
+.lead-ttl {
+    @include mixin.basePos(absolute, $t: 12%, $l: 0);
+    font-size: 3.9vw;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.2em;
+
+    @include mixin.mq(sp) {
+        font-size: 8.8vw;
+        top: 7%;
+    }
+
+    .sm {
+        vertical-align: text-bottom;
+        font-size: 0.82em;
+    }
+}
+
+
+/* #point */
+#point {
+    .inner {
+        padding: 90px 0 70px;
+
+        @include mixin.mq(sp) {
+            padding: 60px 0 50px;
+        }
+    }
+
+    .section-ttl {
+        margin-bottom: 70px;
+
+        @include mixin.mq(sp) {
+            margin-bottom: -15px;
+        }
+    }
+
+    .btn {
+        margin-bottom: 20px;
+    }
+}
+
+.point-box {
+    @include mixin.baseFlex($ai: flex-start);
+    margin: 50px 0;
+
+    &:last-of-type {
+        margin-bottom: 0;
+    }
+
+    @include mixin.mq(sp) {
+        display: block;
+        margin: 60px 0;
+    }
+}
+
+.point-detail {
+    width: 66.8%;
+
+    @include mixin.mq(sp) {
+        width: 100%;
+    }
+}
+
+.point-ttl {
+    font-size: 30px;
+    font-weight: 700;
+
+    @include mixin.mq(sp) {
+        @include mixin.baseFlex($jc: flex-start);
+        font-size: 19px;
+    }
+}
+
+.num {
+    float: left;
+    width: 73px;
+
+    margin: {
+        right: 30px;
+        bottom: 3em;
+    }
+
+    @include mixin.mq(sp) {
+        float: none;
+        width: 46px;
+
+        margin: {
+            right: 12px;
+            bottom: 0;
+        }
+    }
+}
+
+.ttl {
+    width: calc(100% - 103px);
+    letter-spacing: 0.05em;
+
+    @include mixin.mq(sp) {
+        width: calc(100% - 58px);
+        line-height: 1.47;
+    }
+}
+
+
+.point-txt {
+    margin: 20px 0;
+    line-height: 1.625;
+}
+
+.point-img {
+    width: 29.6%;
+
+    @include mixin.mq(sp) {
+        width: 100%;
+    }
+}
+
+
+/* #voc */
+#voc {
+    height: 76.4vw;
+    background: url("../images/voc_bg.png") no-repeat center;
+    background-size: cover;
+
+    @media screen and (max-width: 1370px) {
+        height: 85vw;
+    }
+
+    @include mixin.mq(tb) {
+        height: 90vw;
+    }
+
+    @include mixin.mq(sp) {
+        height: 161.6vw; // 606/375
+        background-image: url("../images/voc_bg-sp.png");
+    }
+
+    .inner {
+        position: relative;
+        height: 100%;
+        padding-top: 150px;
+
+        @include mixin.mq(sp) {
+            padding-top: 70px;
+        }
+    }
+
+    .section-cont {
+        padding-top: 7vw;
+
+        @include mixin.mq(sp) {
+            padding-top: unset;
+        }
+    }
+
+    &+.cta {
+        @media screen and (min-width: 769px) {
+            margin-top: -14%;
+            background-color: transparent;
+        }
+    }
+}
+
+.voc-box {
+    @include mixin.basePos(absolute, $r: 0);
+    width: 62.4%;
+    padding: 40px;
+    padding-bottom: 30px;
+    background-color: var.$white;
+
+    @include mixin.mq(sp) {
+        width: 100%;
+        padding: 30px;
+        bottom: 0;
+    }
+
+    &::before {
+        @include mixin.basePos(absolute, $t: -4px, $l: -4px);
+        @include mixin.quote;
+    }
+
+    &::after {
+        @include mixin.basePos(absolute, $b: -4px, $r: -4px);
+        @include mixin.quote;
+        transform: rotate(180deg);
+    }
+}
+
+.voc-name {
+    position: relative;
+    padding-left: 30px;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+
+    @include mixin.mq(tb) {
+        padding-left: 22px;
+        font-size: 15px;
+    }
+
+    &::before {
+        @include mixin.basePos(absolute, $t: 50%, $l: 0);
+        content: "";
+        width: 20px;
+        height: 2px;
+        background-color: var.$blue;
+
+        @include mixin.mq(tb) {
+            width: 12px;
+        }
+    }
+
+    .sm {
+        font-size: 0.66em;
+    }
+}
+
+.voc-ttl {
+    padding: 32px 0;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.6;
+    letter-spacing: 0.05em;
+
+    @include mixin.mq(tb) {
+        padding: 20px 0;
+        font-size: 19px;
+    }
+}
+
+.voc-comment {
+    letter-spacing: 0.1em;
+}
+
+.voc-img {
+    @include mixin.basePos(absolute, $r: 0, $b: 0);
+    width: 38%;
+}
+
+
+/* #faq */
+#faq {
+    .inner {
+        padding: 120px 0;
+
+        @include mixin.mq(sp) {
+            padding: 60px 0;
+        }
+    }
+
+    .section-cont {
+        padding-top: 100px;
+
+        @include mixin.mq(sp) {
+            padding-top: 35px;
+        }
+    }
+}
+
+.faq-list-item {
+    padding: 40px 0;
+    // border-bottom: 1px dashed var.$black;
+    background: url("../images/bg-line.svg") bottom;
+    background-repeat: repeat-x;
+    background-size: auto 1px;
+
+    @include mixin.mq(sp) {
+        padding: 22px 0 20px;
+    }
+}
+
+.faq-list-ttl {
+    @include mixin.faqIcon;
+    padding-right: 63px;
+    font-size: 20px;
+    line-height: 1.4;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+
+    @include mixin.mq(sp) {
+        padding-right: 40px;
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    &::before {
+        content: "Q";
+        background-color: var.$black;
+        color: var.$white;
+    }
+
+    &::after {
+        @include mixin.basePos(absolute, $t: 48%, $r: 16px);
+        content: "";
+        width: 20px;
+        height: 20px;
+        background: url("../images/icon-plus.svg") no-repeat center;
+        background-size: contain;
+        font-size: 20px;
+        transform: translateY(-50%);
+
+        .faq-list-item.show & {
+            content: "";
+            background-image: url("../images/icon-minus.svg");
+        }
+
+        @include mixin.mq(sp) {
+            top: 11px;
+            right: 0;
+            width: 16px;
+            height: 16px;
+        }
+    }
+}
+
+.faq-list-cont {
+    @include mixin.faqIcon;
+    height: 0;
+    opacity: 0;
+    transition: 0.4s;
+
+    &::before {
+        content: "A";
+        top: unset;
+        border: 2px solid var.$red;
+        color: var.$red;
+
+        @include mixin.mq(sp) {
+            border-width: 1px;
+        }
+    }
+
+    .faq-list-item.show & {
+        height: auto;
+        padding-top: 28px;
+        opacity: 1;
+
+        @include mixin.mq(sp) {
+            padding-top: 12px;
+        }
+    }
+}
